@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Personal CyberSecurity Mentor</title>
+
+  <style>
+    :root{
+      /* Dark base + blue/cyan accents (not flat black) */
+      --bg0:#000000;
+      --bg1:#05070f;
+      --bg2:#0a0f22;
+
+      --card:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.14);
+
+      --text:#eef2ff;
+      --muted:#b8c0d8;
+
+      --cyan:#22d3ee;
+      --blue:#3b82f6;
+      --purple:#8b5cf6;
+      --yellow:#facc15;
+      --red:#ef4444;
+      --green:#22c55e;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.62);
+      --shadowSoft: 0 10px 28px rgba(0,0,0,.55);
+
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34,211,238,.18), transparent 55%),
+        radial-gradient(circle at 88% 14%, rgba(59,130,246,.16), transparent 55%),
+        radial-gradient(circle at 70% 88%, rgba(139,92,246,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 55%, var(--bg0) 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none;}
+
+    /* Background layers */
+    .bg-orbs{
+      position:fixed; inset:-120px;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(34,211,238,.22), transparent 45%),
+        radial-gradient(circle at 86% 16%, rgba(59,130,246,.18), transparent 48%),
+        radial-gradient(circle at 52% 86%, rgba(139,92,246,.14), transparent 52%);
+      filter: blur(18px);
+      opacity:.95;
+      z-index:-6;
+    }
+    .bg-grid{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.16;
+      background:
+        linear-gradient(transparent 0 25px, rgba(255,255,255,.06) 26px),
+        linear-gradient(90deg, transparent 0 25px, rgba(255,255,255,.06) 26px);
+      background-size:26px 26px;
+      mask-image: radial-gradient(circle at 50% 18%, rgba(0,0,0,1), rgba(0,0,0,0) 72%);
+      z-index:-5;
+    }
+    .bg-stars{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.28;
+      background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size: 140px 140px;
+      mask-image: radial-gradient(circle at 50% 20%, rgba(0,0,0,1), rgba(0,0,0,0) 78%);
+      z-index:-4;
+    }
+
+    .container{max-width:1200px;margin:auto;padding:22px;}
+
+    /* Topbar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 18px;
+      border-radius:18px;
+      background:var(--card);
+      border:1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      position:sticky;
+      top:14px;
+      z-index:50;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size:14px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));
+      box-shadow:0 0 18px rgba(34,211,238,.45);
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .nav button{
+      border:1px solid transparent;
+      background:transparent;
+      color:inherit;
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:.18s;
+      font-weight:900;
+    }
+    .nav button:hover{
+      background:rgba(255,255,255,.05);
+      border-color:rgba(255,255,255,.12);
+      color:var(--text);
+    }
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:900;
+      transition:.18s;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.35);}
+    .btn-primary{
+      background:linear-gradient(90deg, rgba(34,211,238,.18), rgba(59,130,246,.16), rgba(139,92,246,.18));
+      border-color:rgba(34,211,238,.28);
+    }
+
+    /* Pages */
+    .page{display:none; margin-top:0;}
+    .page.active{display:block; animation:fade .22s ease;}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadowSoft);
+      position:relative;
+      overflow:hidden;
+    }
+    h1{margin:10px 0 8px;font-size:44px;line-height:1.12;text-align:center;}
+    h2{margin:8px 0 6px;font-size:22px;}
+    h3{margin:10px 0 6px;font-size:18px;}
+    p{margin:0;color:var(--muted);line-height:1.95;font-size:15px;}
+    .hello{color:var(--text);font-size:18px;font-weight:1000;margin:12px 0 12px;text-align:center;}
+    .muted{color:var(--muted);}
+    .footer{
+      margin-top:18px;
+      text-align:center;
+      color:rgba(182,191,215,.95);
+      font-size:13px;
+      padding-bottom:22px;
+      line-height:1.8;
+      letter-spacing:.6px;
+      text-shadow:0 0 18px rgba(34,211,238,.12);
+    }
+
+    /* Landing (as requested) */
+    .landingWrap{
+      min-height: calc(100vh - 130px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .landingCard{
+      width:min(980px, 100%);
+      text-align:center;
+      padding:26px 20px;
+    }
+    .landingTitle{
+      font-weight:1000;
+      font-size:40px;
+      margin:8px 0 6px;
+      letter-spacing:.2px;
+    }
+    .intro{
+      margin:12px auto 0;
+      max-width:880px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:2.05;
+    }
+    .landingActions{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* Hub header */
+    .hubHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:18px;
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow: var(--shadowSoft);
+      backdrop-filter: blur(14px);
+    }
+    .hubHeader .siteName{
+      font-weight:1000;
+      font-size:14px;
+      color:var(--text);
+      display:flex; align-items:center; gap:10px;
+    }
+    .hubHeader .actions{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+
+    .hubTitle{
+      text-align:center;
+      margin:16px 0 10px;
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    /* Sections Grid (ALL tiles same size) */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    @media(max-width:900px){ .grid{grid-template-columns:1fr;} }
+
+    .mini{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+      cursor:pointer;
+      transition:.2s;
+      min-height:128px;
+      position:relative;
+      overflow:hidden;
+    }
+    .mini:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(34,211,238,.18), transparent 58%),
+        radial-gradient(circle at 86% 22%, rgba(59,130,246,.16), transparent 60%),
+        radial-gradient(circle at 70% 90%, rgba(139,92,246,.12), transparent 60%);
+      opacity:.75;
+      filter: blur(18px);
+      z-index:0;
+    }
+    .mini > *{position:relative; z-index:1;}
+    .mini:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.40);}
+
+    .tag{
+      color:var(--cyan);
+      font-weight:1000;
+      font-size:12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+    .mini p{font-size:14px;line-height:1.85;margin-top:6px;}
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      background:rgba(0,0,0,.78);
+      backdrop-filter: blur(6px);
+      align-items:center; justify-content:center;
+      padding:18px;
+      z-index:200;
+    }
+    .modal.active{display:flex;}
+    .modalBox{
+      width:min(980px, 100%);
+      max-height:86vh;
+      overflow:auto;
+      background:rgba(6,8,14,.94);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:16px;
+      position:relative;
+      box-shadow: var(--shadow);
+    }
+    .modalHead{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+      padding:10px 10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      position:sticky; top:0;
+      background:rgba(6,8,14,.94);
+      backdrop-filter: blur(10px);
+      z-index:3;
+      border-radius:14px;
+    }
+    .modalTitle{font-weight:1000; font-size:18px;}
+    .modalSub{color:var(--muted); font-size:13px; margin-top:4px; line-height:1.7;}
+    .close{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:12px;
+      cursor:pointer;
+      padding:8px 10px;
+      font-weight:1000;
+    }
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 4px 6px;}
+    .tab{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:1000;
+      font-size:12px;
+      transition:.15s;
+    }
+    .tab.active{
+      color:var(--text);
+      border-color:rgba(34,211,238,.30);
+      background:linear-gradient(90deg, rgba(34,211,238,.14), rgba(59,130,246,.12), rgba(139,92,246,.14));
+    }
+    .section{display:none;padding:10px 6px 12px;animation:fade .2s ease;}
+    .section.active{display:block;}
+    .hr{height:1px;background:rgba(255,255,255,.10);margin:12px 0;border:0;}
+    ul.bullets{color:var(--muted);line-height:2.05;margin:0;padding-right:18px;}
+    .callout{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      background:rgba(34,211,238,.06);
+      border:1px solid rgba(34,211,238,.18);
+      color:var(--muted);
+      line-height:1.95;
+    }
+    .tip{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      background:rgba(59,130,246,.06);
+      border:1px solid rgba(59,130,246,.18);
+      color:var(--muted);
+      line-height:1.95;
+    }
+    .checklist{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    @media(max-width:900px){ .checklist{grid-template-columns:1fr;} }
+    .check{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      line-height:1.8;
+    }
+    .check input{transform:scale(1.15); margin-top:3px;}
+
+    .term{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.22);
+      color:var(--text);
+      font-weight:900;
+      font-size:12px;
+      margin:0 4px;
+      white-space:nowrap;
+    }
+
+    /* Dashboard & Map */
+    .kpiRow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;}
+    @media(max-width:900px){ .kpiRow{grid-template-columns:repeat(2,1fr);} }
+    .kpi{
+      padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.03);
+    }
+    .kpi .label{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.6px;text-transform:uppercase;}
+    .kpi .value{font-size:26px;font-weight:1000;margin-top:6px;}
+    .canvasBox{
+      margin-top:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.03);padding:12px;
+    }
+    canvas{max-width:100%;height:auto;display:block;}
+
+    /* WingBOT */
+    .chatShell{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:12px;
+    }
+    @media(max-width:900px){ .chatShell{grid-template-columns:1fr;} }
+    .messages{
+      height:440px; overflow:auto;
+      padding:12px; border-radius:16px;
+      background:rgba(0,0,0,0.35);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .msg{margin:10px 0; display:flex;}
+    .user{justify-content:flex-end;}
+    .bot{justify-content:flex-start;}
+    .bubble{
+      max-width:85%;
+      padding:10px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      line-height:1.95;
+      white-space:pre-wrap;
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+    }
+    .user .bubble{
+      background:linear-gradient(90deg, rgba(34,211,238,.16), rgba(59,130,246,.14), rgba(139,92,246,.16));
+      border-color:rgba(34,211,238,.28);
+    }
+    textarea{
+      width:100%;
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,0.35);
+      color:var(--text);
+      resize:none;
+      min-height:76px;
+      outline:none;
+      line-height:1.85;
+      font-family:inherit;
+    }
+    .risk-safe{color:var(--green);font-weight:1000;}
+    .risk-warn{color:var(--yellow);font-weight:1000;}
+    .risk-danger{color:var(--red);font-weight:1000;}
+  </style>
+</head>
+
+<body>
+  <div class="bg-orbs"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-stars"></div>
+
+  <div class="container">
+
+
+
+    <!-- PAGE 1: LANDING -->
+    <section id="landing" class="page active">
+      <div class="landingWrap">
+        <div class="card landingCard">
+
+          <div class="landingTitle">Your Personal CyberSecurity Mentor</div>
+          <div class="hello">أهلًا بك! 👋</div>
+
+          <!-- ✅ المقدمة هنا تحت أهلًا بك وقبل زر الانتقال -->
+          <p class="intro">
+            في عالم يعتمد بشكل متزايد على التقنية والاتصال الرقمي، أصبحت المعرفة بأساسيات <span class="term">Cybersecurity</span> مهارة ضرورية لكل مستخدم للإنترنت.
+            <br><br>
+            تم إنشاء منصة <b>Your Personal CyberSecurity Mentor</b> لتكون مرجعًا تعليميًا مبسطًا يشرح المفاهيم الأساسية للأمن السيبراني بطريقة واضحة ومنهجية، مع التركيز على أكثر التهديدات انتشارًا.
+            <br><br>
+            توفر المنصة محتوى تعليميًا منظمًا يساعد المستخدم على فهم كيفية حدوث الهجمات، وكيف يمكن اكتشافها مبكرًا، وما هي الإجراءات العملية التي يمكن اتخاذها لحماية الحسابات والأجهزة والبيانات.
+            <br><br>
+            كما تتضمن المنصة أدوات تفاعلية مثل <span class="term">Security Dashboard</span> و <span class="term">Cyber Attack Map</span> بالإضافة إلى نظام <span class="term">WingBOT</span> الذي يقوم بتحليل الرسائل والروابط وتحديد مستوى الخطورة المحتملة.
+          </p>
+
+          <div class="landingActions">
+            <button class="btn btn-primary" onclick="go('hub')">الانتقال لصفحة الأقسام</button>
+          </div>
+
+          <div class="footer">Designed&Development Shahad H</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: HUB -->
+    <section id="hub" class="page">
+      <div class="hubHeader">
+        <div class="siteName">
+          <span>Your Personal CyberSecurity Mentor</span>
+          <span class="dot" aria-hidden="true"></span>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="go('landing')">الرئيسية</button>
+          <button class="btn btn-primary" onclick="openModal('wingbot')">Open WingBOT</button>
+        </div>
+      </div>
+
+      <div class="hubTitle">Professional Learning Hub</div>
+
+      <!-- Equal tiles -->
+      <div class="grid">
+        <div class="mini" onclick="openModal('dashboard')">
+          <div class="tag">DASHBOARD</div><h3>Security Dashboard</h3>
+          <p>لوحة تعليمية تلخص نتائج التحليلات (محليًا): أعداد، توزيع المخاطر، وأبرز المؤشرات.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('attackmap')">
+          <div class="tag">SIMULATION</div><h3>Cyber Attack Map</h3>
+          <p>محاكاة مرئية بأسلوب SOC لفهم كثافة المحاولات وكيف يظهر “الضجيج” السيبراني.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('wingbot')">
+          <div class="tag">ANALYZER</div><h3>WingBOT – Message & Link Analyzer</h3>
+          <p>تحليل الرسائل والروابط: Risk Score + أسباب + إجراءات + ربط توجيهي بـ NIST.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('threats')">
+          <div class="tag">THREAT LIBRARY</div><h3>Cyber Threat Landscape</h3>
+          <p>أنواع التهديدات، كيف تعمل، مؤشرات مبكرة، وإجراءات وقائية عملية.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('nist')">
+          <div class="tag">FRAMEWORK</div><h3>NIST Cybersecurity Framework</h3>
+          <p>Identify • Protect • Detect • Respond • Recover بشرح منهجي وأمثلة تطبيقية.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('phishing')">
+          <div class="tag">AWARENESS</div><h3>Phishing & Social Engineering</h3>
+          <p>كيف تُبنى الخدعة، ما المؤشرات؟ وكيف تمنع الوقوع فيها بخطوات تحقق واضحة.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('iam')">
+          <div class="tag">IAM</div><h3>Identity & Access Security</h3>
+          <p>Passwords + MFA + Sessions + Recovery مع أفضل الممارسات وتقليل مخاطر ATO.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('browser')">
+          <div class="tag">BROWSER</div><h3>Web & Browser Security</h3>
+          <p>فهم الروابط والدومين، التنزيلات، الإضافات، Cookies، والتحقق قبل التفاعل.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('mobile')">
+          <div class="tag">DEVICES</div><h3>Mobile Security</h3>
+          <p>Fake Apps + Permissions + Smishing + SIM Swap + خطوات Hardening.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('comms')">
+          <div class="tag">COMMS</div><h3>Email & Messaging Security</h3>
+          <p>Spoofing + BEC + Attachments + Reporting مع نقاط فحص سريعة.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('privacy')">
+          <div class="tag">PRIVACY</div><h3>Data Protection & Privacy</h3>
+          <p>Classification + Encryption + Secure Sharing + Minimization.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('cloud')">
+          <div class="tag">CLOUD</div><h3>Cloud & SaaS Security</h3>
+          <p>Sharing + OAuth Apps + Access Review لتقليل التسريب وسوء الصلاحيات.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('response')">
+          <div class="tag">RESPONSE</div><h3>Incident Response Playbooks</h3>
+          <p>خطط استجابة خطوة بخطوة للحوادث الشائعة (Contain → Recover).</p>
+        </div>
+
+        <div class="mini" onclick="openModal('tools')">
+          <div class="tag">UTILITIES</div><h3>Security Tools & Utilities</h3>
+          <p>إرشادات اختيار الأدوات، وإعدادات قوية ترفع مستوى الحماية.</p>
+        </div>
+
+        <div class="mini" onclick="openModal('recovery')">
+          <div class="tag">RECOVERY</div><h3>Ransomware & Recovery</h3>
+          <p>كيف يحدث + الوقاية + Backup 3-2-1 + خطوات التعافي.</p>
+        </div>
+      </div>
+
+      <div class="footer">Designed&Development Shahad H</div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modalBox">
+      <div class="modalHead">
+        <div>
+          <div class="modalTitle" id="mTitle">—</div>
+          <div class="modalSub" id="mSub">—</div>
+        </div>
+        <button class="close" onclick="closeModal()">إغلاق ✖</button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div id="mBody"></div>
+      <div class="footer" style="padding-bottom:8px;">Designed&Development Shahad H</div>
+    </div>
+  </div>
+
+<script>
+/* ---------------------- NAV ---------------------- */
+function go(pageId){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------------------- SAFE HTML ---------------------- */
+function escapeHtml(text){
+  return String(text)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* ---------------------- DIAGRAM BUILDERS ---------------------- */
+function diagramFlow(title, nodes){
+  const items = nodes.map((n,i)=>`
+    <span class="term" style="margin:6px 0;display:inline-flex;align-items:center;gap:6px;">${escapeHtml(n)}</span>
+    ${i<nodes.length-1 ? `<span class="muted" style="margin:0 8px;">←</span>` : ``}
+  `).join("");
+  return `
+    <div class="canvasBox" style="margin-top:12px;">
+      <div class="muted" style="font-weight:1000;margin-bottom:10px;">📌 ${escapeHtml(title)}</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">${items}</div>
+    </div>
+  `;
+}
+
+/* ---------------------- CONTENT ---------------------- */
+const CONTENT = {
+  dashboard:{
+    title:"Security Dashboard",
+    sub:"لوحة تعليمية لتتبع نتائج التحليل محليًا (Local). يتم حفظ السجل داخل المتصفح فقط.",
+    tabs:[
+      {id:"view", name:"اللوحة", html:`
+        <p>
+          تعرض هذه اللوحة مؤشرات موجزة من تحليلات <span class="term">WingBOT</span>، مثل عدد التحليلات وتوزيع التصنيف
+          وأبرز الكلمات/الأنماط التي تتكرر في الرسائل المشبوهة. الهدف تعليمي لإبراز فكرة القياس والتحسين المستمر.
+        </p>
+
+        <div class="kpiRow" style="margin-top:12px;">
+          <div class="kpi"><div class="label">Total Analyses</div><div class="value" id="kpiTotal">0</div></div>
+          <div class="kpi"><div class="label">SAFE</div><div class="value" id="kpiSafe">0</div></div>
+          <div class="kpi"><div class="label">SUSPICIOUS</div><div class="value" id="kpiSusp">0</div></div>
+          <div class="kpi"><div class="label">DANGEROUS</div><div class="value" id="kpiDang">0</div></div>
+        </div>
+
+        <div class="canvasBox">
+          <div class="muted" style="font-weight:1000;margin-bottom:8px;">📊 Distribution (SAFE / SUSPICIOUS / DANGEROUS)</div>
+          <canvas id="chartPie" width="680" height="220"></canvas>
+        </div>
+
+        <div class="canvasBox">
+          <div class="muted" style="font-weight:1000;margin-bottom:8px;">📈 Top Indicators (Keywords / Patterns)</div>
+          <canvas id="chartBars" width="680" height="240"></canvas>
+        </div>
+
+        <div class="canvasBox">
+          <div class="muted" style="font-weight:1000;margin-bottom:8px;">🧾 Latest Analyses Log</div>
+          <div id="log" style="color:var(--muted);line-height:1.95;font-size:13px;"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn" onclick="clearHistory()">مسح السجل والإحصاءات</button>
+        </div>
+      `},
+      {id:"note", name:"ملاحظات", html:`
+        <div class="callout">
+          <b>خصوصية:</b> جميع البيانات تحفظ داخل المتصفح فقط عبر <span class="term">localStorage</span>. لا يتم إرسال أي شيء لخارج الجهاز.
+        </div>
+      `}
+    ]
+  },
+
+  attackmap:{
+    title:"Cyber Attack Map (Simulation)",
+    sub:"محاكاة تعليمية بأسلوب SOC لفهم مفهوم التدفق والكثافة (لا تمثل هجمات حقيقية).",
+    tabs:[
+      {id:"view", name:"الخريطة", html:`
+        <p>
+          هذه الخريطة محاكاة بصرية بهدف تعليمي: إبراز أن محاولات الهجوم تحدث باستمرار وأن الدفاع يعتمد على
+          سلوك المستخدم + ضوابط حماية + استجابة سريعة. لا تعتمد على بيانات حقيقية.
+        </p>
+        <div class="canvasBox">
+          <canvas id="map" width="920" height="320"></canvas>
+        </div>
+        <div class="tip">
+          يمكن اعتبارها “لوحة SOC” مبسطة: الهدف فهم التكرار والضجيج، وليس تتبع مصدر الهجمات الفعلي.
+        </div>
+      `}
+    ]
+  },
+
+  /* ✅ WingBOT = الخيار 2: Rule-based Analyzer + Risk + Reasons + Actions + NIST hint */
+  wingbot:{
+    title:"WingBOT – Message & Link Analyzer",
+    sub:"تحليل وقائي داخل المتصفح (قواعد ومؤشرات) + Risk Score + توصيات + ربط توجيهي بـ NIST.",
+    tabs:[
+      {id:"chat", name:"WingBOT", html:`
+        <p>
+          الصق نص رسالة أو رابط. يقوم WingBOT بتحليل مؤشرات شائعة في التصيّد والهندسة الاجتماعية
+          مثل: <span class="term">Domain</span>، <span class="term">Punycode</span>،
+          <span class="term">Shorteners</span>، <span class="term">TLD</span>،
+          كلمات مرتبطة بالحسابات، وأنماط الاستعجال والابتزاز.
+        </p>
+
+        <div class="chatShell">
+          <div>
+            <div class="messages" id="messages">
+              <div class="msg bot"><div class="bubble">
+أهلًا بك 👋
+
+أنا WingBOT.
+أرسل/الصق رسالة أو رابط وسأحلله لك بتحليل وقائي.
+
+(ملاحظة: التحليل هنا تعليمي ويعتمد على قواعد ومؤشرات. لا يحتاج AI خارجي.)
+              </div></div>
+            </div>
+
+            <textarea id="input" placeholder="الصق نص الرسالة أو الرابط هنا..."></textarea>
+            <button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="analyze()">تحليل الآن</button>
+            <button class="btn" style="margin-top:10px;width:100%;" onclick="clearHistory()">مسح السجل والإحصاءات</button>
+          </div>
+
+          <div class="card" style="padding:16px;">
+            <div class="tag">مؤشرات الخطر الشائعة</div>
+            <ul class="bullets" style="margin-top:10px;">
+              <li>طلب <span class="term">Password</span> أو <span class="term">OTP</span> أو “تأكيد عاجل”.</li>
+              <li>لغة تهديد/استعجال: “خلال دقائق”، “إيقاف الحساب”.</li>
+              <li>رابط مختصر <span class="term">Short URL</span> يخفي الوجهة.</li>
+              <li>دومين يشبه الرسمي بحرف/نقطة إضافية <span class="term">Typosquatting</span>.</li>
+              <li>استخدام <span class="term">Punycode</span> لتشابه الأحرف <span class="term">Homograph</span>.</li>
+              <li>رابط <span class="term">http</span> أو عنوان <span class="term">IP</span> مباشر.</li>
+              <li>امتداد نطاق مشبوه <span class="term">TLD</span> + كلمات “login / verify / update”.</li>
+            </ul>
+
+            <div class="callout">
+              أفضل ممارسة: افتح الخدمة من التطبيق الرسمي أو اكتب الموقع يدويًا بدل الضغط على الروابط عند الشك.
+            </div>
+          </div>
+        </div>
+      `},
+      {id:"how", name:"كيف يحسب WingBOT؟", html:`
+        <p>
+          يعتمد WingBOT على قواعد وزن (Scoring Rules) بسيطة لكنها فعّالة للتعليم:
+          يجمع مؤشرات من نص الرسالة + مؤشرات من الرابط (إن وجد) ثم ينتج:
+          <span class="term">Risk Score</span> + <span class="term">Classification</span>.
+        </p>
+        ${diagramFlow("WingBOT Logic", [
+          "Message Indicators",
+          "URL Indicators",
+          "Weighted Score",
+          "Classification",
+          "Recommended Actions"
+        ])}
+        <div class="tip">
+          النتيجة ليست حكمًا نهائيًا؛ الهدف هو تعزيز “عادات تحقق” تقلل المخاطر بشكل كبير.
+        </div>
+      `}
+    ]
+  },
+
+  threats:{
+    title:"Cyber Threat Landscape",
+    sub:"Malware • Ransomware • Spyware • Trojan • APT • Botnet • MITM • Credential Stuffing — شرح منهجي وأمثلة.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>
+          لفهم <span class="term">Cyber Threats</span> بشكل صحيح، يجب التعامل مع الهجوم كسلسلة مترابطة وليست خطوة واحدة.
+          المهاجم يبحث غالبًا عن “أسهل نقطة” مثل: خطأ بشري، كلمة مرور ضعيفة، جهاز غير محدث، أو صلاحيات مبالغ فيها.
+          <br><br>
+          <b>قاعدة ذهبية:</b> أي شيء يطلب منك <span class="term">Password</span> أو <span class="term">OTP</span> أو “تحديث عاجل” عبر رابط — اعتبره مخاطرة عالية حتى تثبت العكس عبر قناة رسمية.
+        </p>
+
+        <hr class="hr">
+
+        <h3>العائلات الرئيسية للتهديدات</h3>
+        <ul class="bullets">
+          <li><b><span class="term">Malware</span>:</b> مصطلح شامل لأي برنامج هدفه الإضرار أو السرقة.</li>
+          <li><b><span class="term">Spyware</span>:</b> يراقب النشاط ويسحب بيانات حساسة (كلمات مرور/ملفات).</li>
+          <li><b><span class="term">Trojan</span>:</b> يبدو كبرنامج شرعي لكنه يفتح <span class="term">Backdoor</span>.</li>
+          <li><b><span class="term">Ransomware</span>:</b> يشفر الملفات ويطلب مبلغ لفك التشفير.</li>
+          <li><b><span class="term">Botnet</span>:</b> شبكة أجهزة مخترقة تُستخدم لهجمات مثل <span class="term">DDoS</span>.</li>
+          <li><b><span class="term">MITM</span>:</b> اعتراض الاتصال غالبًا عبر شبكات غير آمنة.</li>
+          <li><b><span class="term">Credential Stuffing</span>:</b> تجربة كلمات مسربة على خدمات متعددة.</li>
+          <li><b><span class="term">APT</span>:</b> تهديد متقدم طويل المدى يستهدف جهات محددة.</li>
+        </ul>
+
+        ${diagramFlow("Threat Chain (سلسلة الهجوم)", [
+          "Message/Link (رسالة/رابط)",
+          "Click (ضغط/تفاعل)",
+          "Credential Theft (سرقة بيانات)",
+          "Account Takeover (اختراق حساب)",
+          "Data Loss (تسريب/ضرر)"
+        ])}
+      `},
+      {id:"examples", name:"أمثلة واقعية", html:`
+        <h3>أمثلة شائعة وكيف يتم اكتشافها</h3>
+        <div class="tip">
+          <b>Example 1 — Fake Login Page:</b><br>
+          رسالة تقول: “تم رصد تسجيل دخول غير معتاد. سجّل الدخول للتأكد”.<br>
+          غالبًا يحتوي الرابط على كلمات <span class="term">login</span>/<span class="term">verify</span> ودومين غير رسمي.
+        </div>
+        <div class="tip">
+          <b>Example 2 — Malware via Attachment:</b><br>
+          “فاتورة / Invoice” في ملف مرفق. قد يكون <span class="term">.zip</span> أو <span class="term">.exe</span>
+          أو مستند فيه <span class="term">Macro</span>.
+        </div>
+        <div class="tip">
+          <b>Example 3 — Credential Stuffing:</b><br>
+          إذا كانت كلمة المرور مسربة ومعاد استخدامها، يتم تجربتها على البريد وخدمات أخرى.
+          الحل: <span class="term">Password Manager</span> + كلمات فريدة.
+        </div>
+      `},
+      {id:"check", name:"Checklists", html:`
+        <h3>Checklist: وقاية يومية عالية التأثير</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> استخدام <span class="term">Password Manager</span> وكلمات مرور فريدة لكل حساب.</label>
+          <label class="check"><input type="checkbox"> تفعيل <span class="term">MFA</span> للحسابات المهمة.</label>
+          <label class="check"><input type="checkbox"> عدم الضغط على روابط غير متوقعة حتى لو بدا المرسل معروفًا.</label>
+          <label class="check"><input type="checkbox"> مراجعة الأجهزة/الجلسات المرتبطة دوريًا.</label>
+          <label class="check"><input type="checkbox"> تحديث النظام والمتصفح والتطبيقات بانتظام.</label>
+          <label class="check"><input type="checkbox"> عند الشك: تحقق عبر التطبيق/الموقع الرسمي أو كتابة الرابط يدويًا.</label>
+        </div>
+
+        <h3 style="margin-top:14px;">Checklist: عند الاشتباه بحادث</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> إيقاف التفاعل فورًا (لا ضغط/لا تحميل/لا إدخال بيانات).</label>
+          <label class="check"><input type="checkbox"> تغيير كلمة المرور من جهاز موثوق.</label>
+          <label class="check"><input type="checkbox"> تشديد <span class="term">MFA</span>.</label>
+          <label class="check"><input type="checkbox"> تنفيذ <span class="term">Sign out everywhere</span>.</label>
+          <label class="check"><input type="checkbox"> مراجعة البريد: <span class="term">Forwarding</span> / <span class="term">Rules</span>.</label>
+          <label class="check"><input type="checkbox"> توثيق الأدلة (الوقت/النص/لقطات) ثم الإبلاغ.</label>
+        </div>
+      `}
+    ]
+  },
+
+  nist:{
+    title:"NIST Cybersecurity Framework",
+    sub:"Identify • Protect • Detect • Respond • Recover — إطار عملي لتنظيم التفكير الأمني وتطبيقه على الحياة الرقمية.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>
+          إطار <span class="term">NIST CSF</span> يساعد على تنظيم الجهود الأمنية بدل الاعتماد على نصائح متفرقة.
+          يمكن تطبيقه على البريد والحسابات والأجهزة: تحديد الأصول، بناء حماية، مراقبة مؤشرات، الاستجابة، ثم التعافي.
+        </p>
+
+        <h3>Identify — التعرّف</h3>
+        <ul class="bullets">
+          <li>تحديد الحسابات الأهم: البريد، البنك، الجامعة، منصات التواصل.</li>
+          <li>تحديد البيانات الحساسة: معلومات الدفع، الوثائق، كلمات المرور.</li>
+          <li>تحديد نقاط الضعف: كلمة ضعيفة؟ بدون <span class="term">MFA</span>? جهاز غير محدث؟</li>
+        </ul>
+
+        <h3>Protect — الحماية</h3>
+        <ul class="bullets">
+          <li>استخدام <span class="term">Password Manager</span>.</li>
+          <li>تفعيل <span class="term">MFA</span> للحسابات المهمة.</li>
+          <li>تحديث النظام والمتصفح والتطبيقات.</li>
+          <li>تطبيق نسخ احتياطي <span class="term">Backup</span>.</li>
+        </ul>
+
+        <h3>Detect — الاكتشاف</h3>
+        <ul class="bullets">
+          <li>مراقبة تنبيهات تسجيل الدخول.</li>
+          <li>الانتباه لرسائل <span class="term">OTP</span> غير المتوقعة.</li>
+          <li>مراجعة تغييرات الاسترجاع (Recovery email/phone).</li>
+        </ul>
+
+        <h3>Respond — الاستجابة</h3>
+        <ul class="bullets">
+          <li>إيقاف الضرر: تغيير كلمات، إغلاق جلسات، عزل الجهاز عند الحاجة.</li>
+          <li>توثيق الأدلة ثم الإبلاغ للجهة الرسمية.</li>
+        </ul>
+
+        <h3>Recover — التعافي</h3>
+        <ul class="bullets">
+          <li>استرجاع الحسابات عبر القنوات الرسمية.</li>
+          <li>إزالة تطبيقات/أجهزة غير معروفة، وإعادة ضبط الإعدادات.</li>
+          <li>تحسين الإجراءات لمنع التكرار.</li>
+        </ul>
+
+        ${diagramFlow("NIST Flow", ["Identify","Protect","Detect","Respond","Recover"])}
+      `},
+      {id:"examples", name:"أمثلة تطبيقية", html:`
+        <h3>مثال: رسالة “تم إيقاف حسابك”</h3>
+        <ul class="bullets">
+          <li><b>Identify:</b> هل الرسالة متوقعة؟ هل الدومين رسمي؟</li>
+          <li><b>Protect:</b> لا تضغط الرابط. ادخل للموقع يدويًا. فعّل <span class="term">MFA</span>.</li>
+          <li><b>Detect:</b> راقب صفحة الأجهزة/الجلسات.</li>
+          <li><b>Respond:</b> عند الشك: تغيير كلمات + خروج من كل الأجهزة.</li>
+          <li><b>Recover:</b> حدّث وسائل الاسترجاع وراجع الإعدادات.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklists", html:`
+        <h3>Checklist: تطبيق NIST على الحياة الرقمية</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> وجود قائمة بالحسابات الأهم (Email/Bank/Work).</label>
+          <label class="check"><input type="checkbox"> تفعيل <span class="term">MFA</span> على البريد.</label>
+          <label class="check"><input type="checkbox"> مراجعة الأجهزة المرتبطة هذا الشهر.</label>
+          <label class="check"><input type="checkbox"> وجود نسخ احتياطي <span class="term">Backup</span> للملفات المهمة.</label>
+          <label class="check"><input type="checkbox"> معرفة خطوات الاستجابة عند الاشتباه.</label>
+          <label class="check"><input type="checkbox"> بعد أي حادث: إجراء تحسينات لمنع التكرار.</label>
+        </div>
+      `}
+    ]
+  },
+
+  phishing:{
+    title:"Phishing & Social Engineering",
+    sub:"Phishing • Smishing • Vishing • BEC • Pretexting • Scarcity • Authority — شرح + أمثلة + خطوات تحقق.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>
+          <span class="term">Phishing</span> هو خداع هدفه سرقة البيانات عبر رسالة أو رابط أو صفحة مزيفة.
+          أما <span class="term">Social Engineering</span> فهو استغلال نفسي لإقناع المستخدم بتنفيذ إجراء يضرّه.
+        </p>
+
+        <h3>أشكال التصيّد</h3>
+        <ul class="bullets">
+          <li><span class="term">Email Phishing</span>: عبر البريد.</li>
+          <li><span class="term">Smishing</span>: عبر SMS.</li>
+          <li><span class="term">Vishing</span>: عبر المكالمات.</li>
+          <li><span class="term">Spear Phishing</span>: موجّه لشخص محدد.</li>
+          <li><span class="term">BEC</span>: انتحال لطلب تحويل/فاتورة.</li>
+        </ul>
+
+        <h3>محفزات نفسية شائعة</h3>
+        <ul class="bullets">
+          <li><b>الخوف:</b> “سيتم إيقاف حسابك”.</li>
+          <li><b>الاستعجال:</b> “خلال دقائق”.</li>
+          <li><b>السلطة:</b> “نحن فريق أمن…”.</li>
+          <li><b>الندرة:</b> “عرض ينتهي الآن” <span class="term">Scarcity</span>.</li>
+          <li><b>المكافأة:</b> “جائزة/تعويض”.</li>
+        </ul>
+
+        ${diagramFlow("Phishing Flow", ["Message","Fake Page","Credentials","Account Takeover","Further Abuse"])}
+      `},
+      {id:"examples", name:"أمثلة", html:`
+        <div class="tip">
+          <b>Example — Delivery:</b><br>
+          “شحناتك متوقفة” + رابط دفع → غالبًا خداع.
+        </div>
+        <div class="tip">
+          <b>Example — Bank:</b><br>
+          “محاولة شراء غير معروفة” + رابط تحقق → تأكد عبر التطبيق الرسمي فقط.
+        </div>
+      `},
+      {id:"check", name:"Checklists", html:`
+        <h3>Checklist: قبل تصديق الرسالة</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> هل الرسالة متوقعة؟</label>
+          <label class="check"><input type="checkbox"> هل فيها استعجال/تهديد؟</label>
+          <label class="check"><input type="checkbox"> هل تطلب <span class="term">Password</span> أو <span class="term">OTP</span>؟</label>
+          <label class="check"><input type="checkbox"> هل الرابط مختصر <span class="term">Short URL</span>؟</label>
+          <label class="check"><input type="checkbox"> هل الدومين مطابق الرسمي 100%؟</label>
+          <label class="check"><input type="checkbox"> هل توجد أخطاء لغوية/صياغة غريبة؟</label>
+        </div>
+      `}
+    ]
+  },
+
+  iam:{
+    title:"Identity & Access Security (IAM)",
+    sub:"Passwords • MFA • Sessions • Recovery • Device Trust — أساس حماية الهوية الرقمية.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>
+          قسم <span class="term">IAM</span> هو قلب الأمن الشخصي: إدارة الهوية والوصول.
+          كثير من الاختراقات تبدأ من البريد لأنه “مفتاح استرجاع” لبقية الحسابات.
+        </p>
+        <h3>أفضل الممارسات</h3>
+        <ul class="bullets">
+          <li>كلمات مرور فريدة + مدير كلمات.</li>
+          <li><span class="term">MFA</span> بتطبيق مصادقة أفضل من SMS.</li>
+          <li>مراجعة الأجهزة/الجلسات شهريًا.</li>
+          <li>حماية وسائل الاسترجاع (Email/Phone).</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: حماية الهوية</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> البريد الاحتياطي صحيح وآمن.</label>
+          <label class="check"><input type="checkbox"> رقم الاسترجاع محدث.</label>
+          <label class="check"><input type="checkbox"> <span class="term">MFA</span> مفعّل.</label>
+          <label class="check"><input type="checkbox"> كلمات مرور فريدة لكل خدمة.</label>
+          <label class="check"><input type="checkbox"> تنبيهات الدخول مفعلة.</label>
+          <label class="check"><input type="checkbox"> مراجعة الأجهزة المتصلة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  browser:{
+    title:"Web & Browser Security",
+    sub:"Domain • URL • HTTPS • Cookies • Extensions • Downloads — أساسيات تقلل المخاطر مباشرة.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>
+          المتصفح بوابة الخدمات. فهم <span class="term">URL</span> و <span class="term">Domain</span> يقلل المخاطر كثيرًا.
+        </p>
+        <h3>نقاط مهمة</h3>
+        <ul class="bullets">
+          <li><span class="term">HTTPS</span> لا يعني أن الموقع “موثوق” دائمًا.</li>
+          <li>قلّل الإضافات وامنح أقل صلاحيات.</li>
+          <li>تجنب التنزيلات من مصادر غير معروفة.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: متصفح آمن</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> تحديث المتصفح.</label>
+          <label class="check"><input type="checkbox"> تقليل Extensions.</label>
+          <label class="check"><input type="checkbox"> فحص الروابط قبل فتحها.</label>
+          <label class="check"><input type="checkbox"> عدم تنزيل ملفات مجهولة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  mobile:{
+    title:"Mobile Security",
+    sub:"Permissions • Fake Apps • Smishing • SIM Swap — خطوات عملية لحماية الجهاز.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>الهاتف يحتوي كل شيء تقريبًا. أهم نقطة: صلاحيات التطبيقات + الروابط عبر SMS.</p>
+        <ul class="bullets">
+          <li>راجع الصلاحيات واحذف غير الضروري.</li>
+          <li>حمّل من المتجر الرسمي فقط.</li>
+          <li>انتبه لـ <span class="term">SIM Swap</span> واحمِ رقمك.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: هاتف محمي</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> قفل شاشة قوي.</label>
+          <label class="check"><input type="checkbox"> تحديث النظام والتطبيقات.</label>
+          <label class="check"><input type="checkbox"> تفعيل Find My.</label>
+          <label class="check"><input type="checkbox"> عدم فتح روابط SMS غير المتوقعة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  comms:{
+    title:"Email & Messaging Security",
+    sub:"Spoofing • BEC • Attachments • Reporting — حماية الرسائل تقلل أغلب مخاطر البداية.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>الرسائل نقطة البداية الأكثر شيوعًا للهجمات. تحقّق من البريد الحقيقي وليس الاسم فقط.</p>
+        <ul class="bullets">
+          <li><span class="term">Spoofing</span>: تزوير هوية المرسل.</li>
+          <li><span class="term">BEC</span>: طلب تحويل/فاتورة بانتحال موظف.</li>
+          <li>لا تفتح مرفقات غير متوقعة.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: رسائل آمنة</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> فحص البريد الحقيقي.</label>
+          <label class="check"><input type="checkbox"> عدم فتح مرفق غير متوقع.</label>
+          <label class="check"><input type="checkbox"> تحقق عبر قناة ثانية للطلبات المالية.</label>
+          <label class="check"><input type="checkbox"> الإبلاغ عن الرسائل المشبوهة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  privacy:{
+    title:"Data Protection & Privacy",
+    sub:"Classification • Encryption • Minimization • Secure Sharing — إدارة بيانات ذكية تقلل التسريب.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>الخصوصية = إدارة بيانات: أقل جمع، أقل مشاركة، أقل صلاحيات + تشفير عند الحاجة.</p>
+        <ul class="bullets">
+          <li>صنّف بياناتك (Public/Confidential).</li>
+          <li>شفّر الملفات الحساسة عند المشاركة.</li>
+          <li>شارك أقل قدر ممكن من المعلومات.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: مشاركة آمنة</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> أقل صلاحيات (Least Privilege).</label>
+          <label class="check"><input type="checkbox"> مشاركة مؤقتة إذا أمكن.</label>
+          <label class="check"><input type="checkbox"> تشفير الملفات الحساسة.</label>
+          <label class="check"><input type="checkbox"> عدم إرسال بيانات كاملة دون سبب.</label>
+        </div>
+      `}
+    ]
+  },
+
+  cloud:{
+    title:"Cloud & SaaS Security",
+    sub:"Sharing • OAuth Apps • Access Review — أخطاء المشاركة والصلاحيات مصدر خطر كبير.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>أخطر شيء في السحابة: مشاركة عامة + تطبيق OAuth غير موثوق.</p>
+        <ul class="bullets">
+          <li>لا تستخدم “Anyone with link” للملفات الحساسة.</li>
+          <li>راجع التطبيقات التي لديها وصول للحساب واحذف غير الضروري.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: سحابة آمنة</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> مراجعة OAuth Apps.</label>
+          <label class="check"><input type="checkbox"> مشاركة لأشخاص محددين فقط.</label>
+          <label class="check"><input type="checkbox"> تفعيل <span class="term">MFA</span>.</label>
+          <label class="check"><input type="checkbox"> منع مشاركة عامة للملفات الحساسة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  response:{
+    title:"Incident Response Playbooks",
+    sub:"Detect • Contain • Recover — خطوات واضحة تقلل الضرر عند الاشتباه.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>الاستجابة للحوادث تمر بمراحل: اكتشاف → احتواء → تعافي → تحسين.</p>
+        <ul class="bullets">
+          <li>إذا ضغطت رابط: لا تدخل بيانات، اغلق الصفحة، امسح Cookies، راقب الحساب.</li>
+          <li>إذا أدخلت كلمة مرور: غيرها فورًا + Sign out everywhere + فعّل MFA.</li>
+        </ul>
+        ${diagramFlow("IR Phases", ["Detect","Contain","Recover","Lessons Learned"])}
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: وقت الحادث</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> إيقاف التفاعل فورًا.</label>
+          <label class="check"><input type="checkbox"> تغيير كلمات المرور (ابدأ بالبريد).</label>
+          <label class="check"><input type="checkbox"> خروج من كل الأجهزة.</label>
+          <label class="check"><input type="checkbox"> توثيق الأدلة.</label>
+        </div>
+      `}
+    ]
+  },
+
+  tools:{
+    title:"Security Tools & Utilities",
+    sub:"Password Managers • Authenticators • Backups — أدوات تزيد الأمان عند استخدامها صح.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p>الأدوات ليست بديلًا عن الوعي، لكنها تضاعف الحماية:</p>
+        <ul class="bullets">
+          <li>مدير كلمات مرور: كلمات قوية وفريدة.</li>
+          <li>Authenticator بدل SMS قدر الإمكان.</li>
+          <li>نسخ احتياطي دوري.</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: أدوات مفيدة</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> Password Manager.</label>
+          <label class="check"><input type="checkbox"> Authenticator App.</label>
+          <label class="check"><input type="checkbox"> Backup منتظم.</label>
+          <label class="check"><input type="checkbox"> تحديثات تلقائية قدر الإمكان.</label>
+        </div>
+      `}
+    ]
+  },
+
+  recovery:{
+    title:"Ransomware & Recovery",
+    sub:"Backup 3-2-1 • Recovery Steps — الوقاية والتعافي بخطوات عملية.",
+    tabs:[
+      {id:"deep", name:"شرح عميق", html:`
+        <p><span class="term">Ransomware</span> يشفر الملفات. أقوى دفاع: Backup + تقليل نقطة الدخول.</p>
+        <h3>Backup 3-2-1</h3>
+        <ul class="bullets">
+          <li>3 نسخ من البيانات</li>
+          <li>2 وسائط مختلفة</li>
+          <li>1 نسخة Offline</li>
+        </ul>
+        <h3>Recovery Steps</h3>
+        <ul class="bullets">
+          <li>افصل الجهاز عن الإنترنت</li>
+          <li>افحص الجهاز</li>
+          <li>استرجع من نسخة نظيفة</li>
+        </ul>
+      `},
+      {id:"check", name:"Checklist", html:`
+        <h3>Checklist: حماية من الفدية</h3>
+        <div class="checklist">
+          <label class="check"><input type="checkbox"> Backup منتظم + نسخة Offline.</label>
+          <label class="check"><input type="checkbox"> تحديث النظام والبرامج.</label>
+          <label class="check"><input type="checkbox"> عدم فتح مرفقات مجهولة.</label>
+          <label class="check"><input type="checkbox"> تفعيل MFA للحسابات.</label>
+        </div>
+      `}
+    ]
+  }
+};
+
+/* ---------------------- MODAL RENDER ---------------------- */
+function openModal(key){
+  const item = CONTENT[key];
+  if(!item) return;
+
+  const modal = document.getElementById("modal");
+  const tabs = document.getElementById("tabs");
+  const body = document.getElementById("mBody");
+  document.getElementById("mTitle").textContent = item.title;
+  document.getElementById("mSub").textContent = item.sub;
+
+  tabs.innerHTML = "";
+  body.innerHTML = "";
+
+  item.tabs.forEach((t, idx)=>{
+    const b = document.createElement("button");
+    b.className = "tab" + (idx===0 ? " active" : "");
+    b.textContent = t.name;
+    b.onclick = ()=>selectTab(key, t.id);
+    tabs.appendChild(b);
+
+    const sec = document.createElement("div");
+    sec.className = "section" + (idx===0 ? " active" : "");
+    sec.id = `sec-${key}-${t.id}`;
+    sec.innerHTML = t.html;
+    body.appendChild(sec);
+  });
+
+  modal.classList.add("active");
+  modal.onclick = (e)=>{ if(e.target === modal) closeModal(); };
+
+  setTimeout(()=>{
+    if(key === "dashboard") initHub(true);
+    if(key === "attackmap") startAttackMapOnce();
+  }, 60);
+}
+
+function selectTab(key, id){
+  document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.remove("active"));
+  const item = CONTENT[key];
+  const idx = item.tabs.findIndex(x=>x.id===id);
+  document.querySelectorAll("#tabs .tab")[idx]?.classList.add("active");
+
+  document.querySelectorAll("#mBody .section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(`sec-${key}-${id}`)?.classList.add("active");
+
+  if(key === "dashboard") setTimeout(()=>initHub(true), 60);
+  if(key === "attackmap") setTimeout(()=>startAttackMapOnce(), 60);
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("active");
+}
+
+/* ---------------------- STORAGE + DASHBOARD ---------------------- */
+const STORE_KEY = "wingbot_history_v2";
+
+function loadHistory(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function saveHistory(arr){ localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
+
+function clearHistory(){
+  localStorage.removeItem(STORE_KEY);
+  initHub(true);
+  const msgs=document.getElementById("messages");
+  if(msgs){
+    msgs.innerHTML = `<div class="msg bot"><div class="bubble">
+تم مسح السجل ✅
+أرسل نصًا أو رابطًا جديدًا للتحليل.
+</div></div>`;
+  }
+}
+function addLogEntry(entry){
+  const hist = loadHistory();
+  hist.unshift(entry);
+  if(hist.length > 30) hist.pop();
+  saveHistory(hist);
+}
+
+/* ---------------------- WINGBOT ANALYSIS (Option 2) ---------------------- */
+const SHORTENERS = new Set([
+  "bit.ly","t.co","tinyurl.com","goo.gl","is.gd","cutt.ly","rb.gy","ow.ly","buff.ly","rebrand.ly","lnkd.in"
+]);
+
+const SUSP_TLDS = new Set([
+  "ru","tk","xyz","top","icu","click","cn","work","support","rest","fit","biz","info","loan","gq","ml","ga","cf"
+]);
+
+const BRAND_WORDS = [
+  "microsoft","office","outlook","apple","icloud","google","gmail","paypal","stc","sabb","alrajhi","riyadbank",
+  "snapchat","instagram","facebook","whatsapp","telegram","amazon","noon","shein"
+];
+
+const PHISH_WORDS = [
+  "login","verify","verification","update","confirm","security","account","password","passcode",
+  "otp","code","2fa","mfa","reset","unlock","suspend","limited","urgent","immediately","prize","reward","gift","invoice","payment",
+  "support","helpdesk"
+];
+
+const AR_PHISH = [
+  "تحديث","تأكيد","توثيق","تحقق","حسابك","تعليق","ايقاف","معلّق","سداد","دفع","فاتورة","شحن","جائزة","هدية","تعويض",
+  "كلمة المرور","رمز","رمز التحقق","OTP","فوري","حالاً","خلال دقائق","عاجل","دعم","خدمة العملاء"
+];
+
+function extractUrls(text){
+  const re = /https?:\/\/[^\s<>"']+/gi;
+  return (text.match(re) || []).map(u=>u.trim());
+}
+function isIPAddress(host){ return /^(\d{1,3}\.){3}\d{1,3}$/.test(host); }
+
+function analyzeUrl(urlStr){
+  let score = 0;
+  const reasons = [];
+  const actions = [];
+  let parsed = null;
+
+  try{ parsed = new URL(urlStr); }
+  catch(e){
+    try{ parsed = new URL("https://" + urlStr); }
+    catch(e2){
+      score += 20;
+      reasons.push("الرابط غير صالح أو مكتوب بطريقة غير معتادة — هذا بحد ذاته مؤشر خطر.");
+      return {score, reasons, parsed:null, meta:{}};
+    }
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const pathname = (parsed.pathname || "").toLowerCase();
+  const query = (parsed.search || "").toLowerCase();
+  const full = (host + pathname + query);
+  const tld = host.split(".").slice(-1)[0] || "";
+
+  if(parsed.protocol === "http:"){
+    score += 10;
+    reasons.push("الرابط يستخدم HTTP غير مشفّر — يزيد المخاطر خصوصًا لصفحات تسجيل الدخول.");
+  }
+  if(SHORTENERS.has(host)){
+    score += 18;
+    reasons.push("الرابط مختصر (Short URL) ويخفي الوجهة — نمط شائع في التصيّد.");
+    actions.push("لا تفتحه مباشرة. تحقق من الوجهة أو ادخل للموقع الرسمي يدويًا.");
+  }
+  if(host.includes("xn--")){
+    score += 22;
+    reasons.push("الدومين يستخدم Punycode (xn--) وقد يستغل تشابه الأحرف (Homograph).");
+  }
+  if(isIPAddress(host)){
+    score += 16;
+    reasons.push("استخدام عنوان IP بدل Domain غير معتاد للخدمات الرسمية وقد يدل على خداع.");
+  }
+  if(SUSP_TLDS.has(tld)){
+    score += 10;
+    reasons.push("امتداد النطاق (TLD) شائع في بعض عمليات الاحتيال: ." + tld);
+  }
+  if(urlStr.includes("@")){
+    score += 10;
+    reasons.push("وجود @ داخل الرابط قد يُستخدم لإخفاء الوجهة الحقيقية.");
+  }
+  if((urlStr.match(/\/\//g)||[]).length > 1){
+    score += 6;
+    reasons.push("وجود // أكثر من مرة داخل الرابط قد يدل على تمويه/تحويل.");
+  }
+
+  const encCount = (urlStr.match(/%[0-9a-fA-F]{2}/g) || []).length;
+  if(encCount >= 6){
+    score += 8;
+    reasons.push("الرابط يحتوي ترميزًا كبيرًا (%xx) وقد يستخدم لإخفاء كلمات/مسارات.");
+  }
+  if(query.length > 90){
+    score += 6;
+    reasons.push("الـ Query طويل جدًا — قد يستخدم للتتبع أو إخفاء تحويلات.");
+  }
+
+  const hitWords = [];
+  PHISH_WORDS.forEach(w=>{ if(full.includes(w)) hitWords.push(w); });
+  if(hitWords.length){
+    score += Math.min(18, 4 + hitWords.length*3);
+    reasons.push("الرابط يحتوي كلمات مرتبطة بالحسابات/التحقق مثل: " + hitWords.slice(0,6).join(", ") + (hitWords.length>6?"...":""));
+  }
+
+  const brandHits = BRAND_WORDS.filter(b=>full.includes(b));
+  if(brandHits.length){
+    score += 6;
+    reasons.push("الرابط يذكر علامة/جهة حساسة داخل الدومين أو المسار: " + brandHits.slice(0,4).join(", "));
+  }
+
+  const dotCount = (host.match(/\./g)||[]).length;
+  if(dotCount >= 3){
+    score += 5;
+    reasons.push("وجود subdomains كثيرة قد يستخدم لتضليل الشكل.");
+  }
+
+  if(pathname.includes("secure") || pathname.includes("account") || pathname.includes("update") || pathname.includes("verify")){
+    score += 6;
+    reasons.push("المسار يوحي بخطوات حساسة (account/verify/update) — تحقق من الدومين الرسمي.");
+  }
+
+  if(score > 100) score = 100;
+
+  if(!actions.length){
+    actions.push("تحقق من الدومين: اكتب الموقع يدويًا أو افتح التطبيق الرسمي.");
+    actions.push("لا تدخل أي بيانات قبل التأكد الكامل.");
+  }
+
+  return { score, reasons, parsed, meta:{host,tld,protocol:parsed.protocol,pathname,query} };
+}
+
+function analyzeMessage(text){
+  let score=0;
+  const reasons=[];
+  const lower = (text||"").toLowerCase();
+  const add=(p,r)=>{score+=p; reasons.push(r);};
+
+  if(/otp|verification code|2fa|mfa/.test(lower) || /رمز|كود|توثيق|تحقق/.test(text)) add(20,"الرسالة تتضمن طلب رمز تحقق OTP/Verification — مؤشر تصيّد شائع.");
+  if(/password|passcode|reset password/.test(lower) || /كلمة المرور/.test(text)) add(25,"الرسالة تطلب كلمة المرور/تغييرها — الجهات الرسمية لا تطلبها عبر الرسائل.");
+  if(/urgent|immediately|within|minutes|suspended|limited/.test(lower) || /عاجل|حالاً|فور|خلال دقائق|إيقاف|تعليق/.test(text)) add(12,"لغة استعجال/تهديد — تستخدم لتقليل التفكير المنطقي.");
+  if(/payment|invoice|refund|prize|gift/.test(lower) || /دفع|فاتورة|تعويض|جائزة|هدية/.test(text)) add(12,"وجود دفع/فاتورة/جائزة — نمط شائع للإغراء أو الابتزاز.");
+  if(/download|apk|exe|install/.test(lower) || /تحميل|تثبيت|apk|exe/.test(lower)) add(14,"طلب تنزيل/تثبيت — قد يرتبط بـ Malware/Spyware.");
+
+  const urls = extractUrls(text);
+  if(urls.length >= 2) add(6,"وجود أكثر من رابط في الرسالة قد يستخدم للتشتيت.");
+
+  if(score>100) score=100;
+  return {score, reasons, urls};
+}
+
+function classify(score){
+  if(score >= 60) return {label:"DANGEROUS", cls:"risk-danger"};
+  if(score >= 35) return {label:"SUSPICIOUS", cls:"risk-warn"};
+  return {label:"SAFE", cls:"risk-safe"};
+}
+
+function nistHint(label){
+  if(label==="SAFE") return "Identify → تحقق من المصدر والدومين قبل أي تفاعل.";
+  if(label==="SUSPICIOUS") return "Detect + Protect → لا تتفاعل، وتحقق عبر قناة رسمية، وشدد إعدادات الأمان.";
+  return "Respond → اعتبره حادثًا محتملًا: أوقف التفاعل، غيّر كلمات المرور، أغلق الجلسات، وابلغ.";
+}
+
+function topIndicatorsFromText(text, urlAnalyses){
+  const lower = (text||"").toLowerCase();
+  const hits = {};
+  const hit=(k)=> hits[k] = (hits[k]||0)+1;
+
+  PHISH_WORDS.forEach(w=>{ if(lower.includes(w)) hit(w); });
+  AR_PHISH.forEach(w=>{ if(text.includes(w)) hit(w); });
+
+  for(const ua of urlAnalyses){
+    if(ua.meta?.tld && SUSP_TLDS.has(ua.meta.tld)) hit("." + ua.meta.tld);
+    if(ua.meta?.host && ua.meta.host.includes("xn--")) hit("punycode");
+    if(ua.meta?.host && SHORTENERS.has(ua.meta.host)) hit("short-url");
+    if(ua.meta?.protocol === "http:") hit("http");
+  }
+
+  return Object.entries(hits).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+}
+
+function analyze(){
+  const input=document.getElementById("input");
+  const text=(input?.value||"").trim();
+  if(!text) return;
+
+  const msgs=document.getElementById("messages");
+  msgs.innerHTML += `<div class="msg user"><div class="bubble">${escapeHtml(text)}</div></div>`;
+
+  const m = analyzeMessage(text);
+  let totalScore = m.score;
+  const reasons = [...m.reasons];
+
+  const urlAnalyses = [];
+  for(const u of m.urls){
+    const res = analyzeUrl(u);
+    urlAnalyses.push({url:u, ...res});
+    totalScore += Math.round(res.score * 0.65);
+    reasons.push(...res.reasons.map(r=>`[URL] ${r}`));
+  }
+  if(totalScore > 100) totalScore = 100;
+
+  const c = classify(totalScore);
+
+  const actions = [];
+  if(c.label === "SAFE"){
+    actions.push("تحقق من الدومين والمرسل — وادخل للخدمة يدويًا.");
+    actions.push("لا تشارك بيانات حساسة حتى لو بدا المحتوى رسميًا.");
+  }else if(c.label === "SUSPICIOUS"){
+    actions.push("لا تفتح الرابط الآن ولا تحمّل مرفقات.");
+    actions.push("تحقق عبر التطبيق/الموقع الرسمي أو رقم الدعم الرسمي.");
+    actions.push("راجع إعدادات الأمان وفعّل MFA إن لم يكن مفعّلًا.");
+  }else{
+    actions.push("🚨 لا تفتح الرابط ولا تتفاعل مع الرسالة.");
+    actions.push("لا تشارك OTP أو كلمة المرور مطلقًا.");
+    actions.push("إذا تم إدخال بيانات: غيّر كلمة المرور فورًا + Sign out everywhere.");
+    actions.push("أبلغ الجهة المختصة/الدعم الرسمي.");
+  }
+
+  const urlSummary = urlAnalyses.length ? (
+    "\n\nتفاصيل الروابط:\n" +
+    urlAnalyses.map(a=>{
+      const h = a.meta?.host ? a.meta.host : "(غير معروف)";
+      const proto = a.meta?.protocol || "";
+      return `- ${a.url}\n  Host: ${h}\n  Protocol: ${proto}\n  URL Risk: ${a.score}/100`;
+    }).join("\n")
+  ) : "";
+
+  const report =
+`🔎 تقرير WingBOT للتحليل الوقائي
+
+Risk Score: ${totalScore}/100
+Classification: ${c.label}
+
+الأسباب الرئيسية:
+- ${reasons.length ? reasons.slice(0,18).join("\n- ") : "لا توجد مؤشرات قوية من النص وحده — لكن تحقق من المصدر والسياق."}
+
+الإجراءات الموصى بها:
+- ${actions.join("\n- ")}
+
+إشارة وفق NIST:
+${nistHint(c.label)}${urlSummary}
+`;
+
+  msgs.innerHTML += `<div class="msg bot"><div class="bubble"><span class="${c.cls}">${escapeHtml(report)}</span></div></div>`;
+  input.value="";
+  msgs.scrollTop = msgs.scrollHeight;
+
+  const entry = {
+    ts: Date.now(),
+    score: totalScore,
+    label: c.label,
+    text: text.slice(0, 240),
+    indicators: topIndicatorsFromText(text, urlAnalyses),
+  };
+  addLogEntry(entry);
+  initHub(true);
+}
+
+function initHub(){
+  const hist = loadHistory();
+  const total = hist.length;
+
+  const safe = hist.filter(x=>x.label==="SAFE").length;
+  const susp = hist.filter(x=>x.label==="SUSPICIOUS").length;
+  const dang = hist.filter(x=>x.label==="DANGEROUS").length;
+
+  const elT=document.getElementById("kpiTotal");
+  if(elT){
+    document.getElementById("kpiTotal").textContent = String(total);
+    document.getElementById("kpiSafe").textContent  = String(safe);
+    document.getElementById("kpiSusp").textContent  = String(susp);
+    document.getElementById("kpiDang").textContent  = String(dang);
+  }
+
+  const log = document.getElementById("log");
+  if(log){
+    if(!hist.length){
+      log.innerHTML = `<div class="muted">لا يوجد سجل بعد. استخدم WingBOT لإضافة تحليلات.</div>`;
+    }else{
+      log.innerHTML = hist.slice(0,10).map(e=>{
+        const d = new Date(e.ts);
+        const when = d.toLocaleString("ar-SA");
+        return `<div style="padding:10px;border-bottom:1px solid rgba(255,255,255,.08);">
+          <b style="color:var(--text)">${escapeHtml(e.label)}</b> — <span class="muted">${e.score}/100</span><br>
+          <span class="muted">${escapeHtml(when)}</span><br>
+          <span class="muted">${escapeHtml(e.text)}</span><br>
+          <span class="muted">Indicators: ${escapeHtml((e.indicators||[]).join(", "))}</span>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  drawPie("chartPie", safe, susp, dang);
+  drawBars("chartBars", hist);
+}
+
+function drawPie(id, safe, susp, dang){
+  const c = document.getElementById(id);
+  if(!c) return;
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  ctx.clearRect(0,0,W,H);
+
+  const total = Math.max(1, safe+susp+dang);
+  const data = [
+    {name:"SAFE", v:safe, color:"rgba(34,197,94,.85)"},
+    {name:"SUSPICIOUS", v:susp, color:"rgba(250,204,21,.85)"},
+    {name:"DANGEROUS", v:dang, color:"rgba(239,68,68,.85)"},
+  ];
+
+  const cx = 120, cy = H/2;
+  const r = 70;
+  let start = -Math.PI/2;
+
+  data.forEach(d=>{
+    const ang = (d.v/total) * Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,start+ang);
+    ctx.closePath();
+    ctx.fillStyle = d.color;
+    ctx.fill();
+    start += ang;
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx,cy,40,0,Math.PI*2);
+  ctx.fillStyle = "rgba(6,8,14,.94)";
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(238,242,255,.9)";
+  ctx.font = "bold 14px Segoe UI";
+  ctx.fillText("Total: " + (safe+susp+dang), cx-28, cy+5);
+
+  const lx = 230, ly = 40;
+  ctx.font = "bold 12px Segoe UI";
+  data.forEach((d,i)=>{
+    const y = ly + i*30;
+    ctx.fillStyle = d.color;
+    ctx.fillRect(lx, y-10, 14, 14);
+    ctx.fillStyle = "rgba(182,191,215,.95)";
+    ctx.fillText(`${d.name}: ${d.v}`, lx+22, y+2);
+  });
+}
+
+function drawBars(id, hist){
+  const c = document.getElementById(id);
+  if(!c) return;
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  ctx.clearRect(0,0,W,H);
+
+  const freq = {};
+  for(const e of hist){
+    for(const k of (e.indicators||[])){
+      freq[k] = (freq[k]||0) + 1;
+    }
+  }
+  const top = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!top.length){
+    ctx.fillStyle = "rgba(182,191,215,.9)";
+    ctx.font = "bold 13px Segoe UI";
+    ctx.fillText("No data yet — analyze messages to populate indicators.", 16, 40);
+    return;
+  }
+
+  const maxV = Math.max(...top.map(x=>x[1]));
+  const pad = 18;
+  const barW = Math.floor((W - pad*2) / top.length) - 8;
+
+  ctx.strokeStyle = "rgba(255,255,255,.12)";
+  ctx.beginPath();
+  ctx.moveTo(pad, H-34);
+  ctx.lineTo(W-pad, H-34);
+  ctx.stroke();
+
+  top.forEach((it,i)=>{
+    const [name,v] = it;
+    const h = Math.round((v/maxV) * (H-70));
+    const x = pad + i*(barW+8);
+    const y = (H-34) - h;
+
+    ctx.fillStyle = i%2===0 ? "rgba(34,211,238,.75)" : "rgba(59,130,246,.75)";
+    ctx.fillRect(x,y,barW,h);
+
+    ctx.fillStyle = "rgba(182,191,215,.95)";
+    ctx.font = "bold 11px Segoe UI";
+    ctx.fillText(String(v), x+2, y-6);
+
+    let label = name;
+    if(label.length>10) label = label.slice(0,10)+"…";
+    ctx.fillStyle = "rgba(182,191,215,.85)";
+    ctx.fillText(label, x, H-14);
+  });
+}
+
+/* ---------------------- ATTACK MAP (SIMULATION) ---------------------- */
+let MAP_STARTED = false;
+function startAttackMapOnce(){
+  if(MAP_STARTED) return;
+  const canvas = document.getElementById("map");
+  if(!canvas) return;
+
+  MAP_STARTED = true;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  const nodes = [
+    {name:"NA", x:150, y:110},
+    {name:"EU", x:380, y:90},
+    {name:"ME", x:520, y:150},
+    {name:"AS", x:720, y:120},
+    {name:"AF", x:470, y:240},
+    {name:"SA", x:250, y:250},
+    {name:"OC", x:820, y:260},
+  ];
+
+  const pulses = [];
+  function spawn(){
+    const from = nodes[Math.floor(Math.random()*nodes.length)];
+    let to = nodes[Math.floor(Math.random()*nodes.length)];
+    while(to===from) to = nodes[Math.floor(Math.random()*nodes.length)];
+
+    const severity = Math.random();
+    const color = severity>0.8 ? "rgba(239,68,68,.9)" : (severity>0.55 ? "rgba(250,204,21,.85)" : "rgba(34,211,238,.8)");
+    pulses.push({ from, to, t:0, speed: 0.008 + Math.random()*0.01, color });
+    if(pulses.length>60) pulses.shift();
+  }
+  setInterval(spawn, 380);
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = "rgba(0,0,0,.12)";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.strokeStyle = "rgba(255,255,255,.07)";
+    for(let i=0;i<10;i++){
+      ctx.beginPath();
+      ctx.moveTo(0, i*(H/10));
+      ctx.lineTo(W, i*(H/10));
+      ctx.stroke();
+    }
+
+    nodes.forEach(n=>{
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,6,0,Math.PI*2);
+      ctx.fillStyle = "rgba(238,242,255,.65)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,14,0,Math.PI*2);
+      ctx.strokeStyle = "rgba(34,211,238,.20)";
+      ctx.stroke();
+
+      ctx.fillStyle="rgba(182,191,215,.75)";
+      ctx.font="bold 11px Segoe UI";
+      ctx.fillText(n.name, n.x-10, n.y-18);
+    });
+
+    pulses.forEach(p=>{
+      p.t += p.speed;
+      if(p.t>1) p.t = 1;
+
+      const x = p.from.x + (p.to.x - p.from.x)*p.t;
+      const y = p.from.y + (p.to.y - p.from.y)*p.t;
+
+      ctx.beginPath();
+    ctx.moveTo(p.from.x, p.from.y);
+    ctx.lineTo(p.to.x, p.to.y);
+    ctx.strokeStyle = "rgba(255,255,255,.06)";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x,y,10,0,Math.PI*2);
+    ctx.strokeStyle = p.color
+      .replace("0.9","0.25")
+      .replace("0.85","0.22")
+      .replace("0.8","0.2");
+    ctx.stroke();
+  });
+
+  for(let i=pulses.length-1;i>=0;i--){
+    if(pulses[i].t>=1) pulses.splice(i,1);
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+</body>
+</html>
+
+
+
